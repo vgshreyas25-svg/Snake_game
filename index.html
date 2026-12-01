@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Snake — TypeScript Arcade</title>
+    <title>Snake — Multiplayer TypeScript Arcade</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -11,31 +11,29 @@
       <header class="top-bar">
         <div class="brand">
           <span class="brand-dot" aria-hidden="true"></span>
-          <h1>Snake</h1>
+          <h1>Snake Arena</h1>
         </div>
-        <div class="stats" aria-live="polite">
-          <div class="stat-pill">
-            <span class="stat-label">Score</span>
-            <strong id="score-value">0</strong>
-          </div>
-          <div class="stat-pill">
-            <span class="stat-label">Best</span>
-            <strong id="high-score-value">0</strong>
-          </div>
-          <div class="stat-pill">
-            <span class="stat-label">Length</span>
-            <strong id="length-value">3</strong>
-          </div>
-          <div class="stat-pill">
-            <span class="stat-label">Speed</span>
-            <strong id="speed-value">9 t/s</strong>
-          </div>
+        <div class="stat-pill">
+          <span class="stat-label">Best</span>
+          <strong id="high-score-value">0</strong>
         </div>
       </header>
 
+      <section id="players-bar" class="players-bar" aria-label="Player scores"></section>
+
       <section class="controls-bar" aria-label="Game controls">
         <label class="control-group">
-          <span>Difficulty</span>
+          <span>Mode</span>
+          <select id="mode-select" aria-label="Game mode">
+            <option value="solo">Solo</option>
+            <option value="local2p">2P Local</option>
+            <option value="arena" selected>Arena (vs Bots)</option>
+            <option value="online">Online Room</option>
+          </select>
+        </label>
+
+        <label class="control-group">
+          <span>Speed</span>
           <select id="difficulty-select" aria-label="Difficulty">
             <option value="easy">Easy</option>
             <option value="normal" selected>Normal</option>
@@ -46,6 +44,9 @@
         <button id="wall-mode-btn" type="button" class="btn btn-secondary">
           Walls: Classic
         </button>
+        <button id="obstacles-btn" type="button" class="btn btn-secondary">
+          Obstacles: On
+        </button>
         <button id="pause-btn" type="button" class="btn btn-secondary" disabled>
           Pause
         </button>
@@ -54,23 +55,50 @@
         </button>
       </section>
 
+      <section id="online-panel" class="online-panel hidden" aria-label="Online multiplayer room">
+        <div class="online-actions">
+          <button id="host-room-btn" type="button" class="btn btn-primary">
+            Host Room
+          </button>
+          <div class="join-group">
+            <input
+              id="room-code-input"
+              type="text"
+              placeholder="Room code (e.g. SNK-4F2A)"
+              aria-label="Room code"
+            />
+            <button id="join-room-btn" type="button" class="btn btn-secondary">
+              Join
+            </button>
+          </div>
+        </div>
+        <p id="online-status" class="online-status">Host a room or enter a code to join.</p>
+      </section>
+
       <section class="board-wrapper">
         <canvas
           id="game-canvas"
-          width="520"
-          height="520"
+          width="540"
+          height="540"
           aria-label="Snake game board"
         ></canvas>
 
         <div id="board-overlay" class="board-overlay" role="dialog" aria-live="assertive">
           <div class="overlay-card">
             <h2 id="overlay-title">Ready to Play</h2>
-            <p id="overlay-subtitle">Press an arrow key, WASD, or Start to begin.</p>
+            <p id="overlay-subtitle">Move with Arrows / WASD or press Start.</p>
             <button id="overlay-action-btn" type="button" class="btn btn-primary btn-lg">
               Start Game
             </button>
           </div>
         </div>
+      </section>
+
+      <section class="legend" aria-label="Pickups legend">
+        <span><i class="legend-dot food"></i> Food (+10)</span>
+        <span><i class="legend-dot nitro"></i> Nitro (2× speed, 5s)</span>
+        <span><i class="legend-dot coin"></i> Coin (2× score, 10s)</span>
+        <span><i class="legend-dot obstacle"></i> Obstacle (lethal)</span>
       </section>
 
       <section class="touch-dpad" aria-label="Directional pad">
@@ -81,12 +109,13 @@
       </section>
 
       <footer class="hints">
-        <span>Move: <kbd>Arrows</kbd> / <kbd>WASD</kbd></span>
+        <span>P1: <kbd>Arrows</kbd> (or <kbd>WASD</kbd> in Solo/Arena)</span>
+        <span>P2 Local: <kbd>WASD</kbd></span>
         <span>Pause: <kbd>Space</kbd> / <kbd>P</kbd></span>
         <span>Restart: <kbd>R</kbd></span>
       </footer>
     </main>
 
-    <script type="module" src="./dist/main.js"></script>
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

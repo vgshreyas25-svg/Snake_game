@@ -3,15 +3,19 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "TypeScript HTML5 Canvas Snake Game",
+  "description": "Multiplayer TypeScript HTML5 Canvas Snake Game",
   "scripts": {
-    "build": "tsc",
-    "typecheck": "tsc -p tsconfig.test.json --noEmit",
-    "test": "tsc -p tsconfig.test.json && node --test dist-test/tests/engine.test.js",
-    "serve": "python -m http.server 4173"
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "tsc -p tsconfig.test.json && node --test dist-test/tests/engine.test.js"
+  },
+  "dependencies": {
+    "peerjs": "^1.5.4"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "vite": "^6.0.0"
   }
 }
