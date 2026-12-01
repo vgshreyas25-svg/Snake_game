@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake — TypeScript Arcade</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="top-bar">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <h1>Snake</h1>
+        </div>
+        <div class="stats" aria-live="polite">
+          <div class="stat-pill">
+            <span class="stat-label">Score</span>
+            <strong id="score-value">0</strong>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Best</span>
+            <strong id="high-score-value">0</strong>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Length</span>
+            <strong id="length-value">3</strong>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Speed</span>
+            <strong id="speed-value">9 t/s</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="controls-bar" aria-label="Game controls">
+        <label class="control-group">
+          <span>Difficulty</span>
+          <select id="difficulty-select" aria-label="Difficulty">
+            <option value="easy">Easy</option>
+            <option value="normal" selected>Normal</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+
+        <button id="wall-mode-btn" type="button" class="btn btn-secondary">
+          Walls: Classic
+        </button>
+        <button id="pause-btn" type="button" class="btn btn-secondary" disabled>
+          Pause
+        </button>
+        <button id="restart-btn" type="button" class="btn btn-primary">
+          Restart
+        </button>
+      </section>
+
+      <section class="board-wrapper">
+        <canvas
+          id="game-canvas"
+          width="520"
+          height="520"
+          aria-label="Snake game board"
+        ></canvas>
+
+        <div id="board-overlay" class="board-overlay" role="dialog" aria-live="assertive">
+          <div class="overlay-card">
+            <h2 id="overlay-title">Ready to Play</h2>
+            <p id="overlay-subtitle">Press an arrow key, WASD, or Start to begin.</p>
+            <button id="overlay-action-btn" type="button" class="btn btn-primary btn-lg">
+              Start Game
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="touch-dpad" aria-label="Directional pad">
+        <button type="button" class="dpad-btn up" data-dir="UP" aria-label="Move up">▲</button>
+        <button type="button" class="dpad-btn left" data-dir="LEFT" aria-label="Move left">◀</button>
+        <button type="button" class="dpad-btn down" data-dir="DOWN" aria-label="Move down">▼</button>
+        <button type="button" class="dpad-btn right" data-dir="RIGHT" aria-label="Move right">▶</button>
+      </section>
+
+      <footer class="hints">
+        <span>Move: <kbd>Arrows</kbd> / <kbd>WASD</kbd></span>
+        <span>Pause: <kbd>Space</kbd> / <kbd>P</kbd></span>
+        <span>Restart: <kbd>R</kbd></span>
+      </footer>
+    </main>
+
+    <script type="module" src="./dist/main.js"></script>
+  </body>
+</html>
